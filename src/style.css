@@ -63,7 +63,9 @@ ol { margin: .1rem 0 0; padding-left: 1.25rem; color: var(--muted); }
 .relationship caption { text-align: left; color: var(--violet); font-weight: 700; }
 .relationship th, .relationship td { padding: .35rem .2rem; text-align: left; border-bottom: 1px solid var(--line); }
 .lab-novel { width: min(100% - 1.5rem, 72rem); margin: 1rem auto 2rem; }
-.lab-stage { display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(19rem, 49vw, 37rem); background-color: #291736; background-size: cover; background-position: center 39%; padding: clamp(.85rem, 3vw, 2rem); gap: 4.5rem; }
+.lab-stage { display: grid; grid-template-rows: 1fr auto; background: #110a19; }
+.lab-picture { container-type: inline-size; min-height: clamp(17rem, 57vw, 32rem); background: #291736 center 39% / cover; padding: clamp(.85rem, 2vw, 2rem); }
+.lab-stage .lab-exchange { width: calc(100% - 1.3rem); margin: .65rem auto; }
 .lab-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; text-shadow: 0 2px 8px #090610; }
 .lab-header h1 { margin: 0; font-size: clamp(1.25rem, 3vw, 2rem); }
 .lab-header time { color: #f3e3ff; font-weight: 700; }
@@ -131,7 +133,9 @@ ol { margin: .1rem 0 0; padding-left: 1.25rem; color: var(--muted); }
 @media (min-width: 56rem) {
   .lab-novel { width: min(100% - 1.5rem, 105rem); margin: .55rem auto; }
   .lab-main { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(21rem, 25rem); grid-template-areas: "tools tools" "stage controls"; height: calc(100dvh - 5.6rem); min-height: 23rem; }
-  .lab-main .lab-stage.vn-stage { grid-area: stage; min-height: 0; gap: .5rem; padding: clamp(.75rem, 2vw, 2rem); }
+  .lab-main .lab-stage { grid-area: stage; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; }
+  .lab-picture { min-height: 0; }
+  .lab-stage .lab-exchange { max-height: 12rem; overflow: auto; }
   .lab-controls { grid-area: controls; padding: .55rem .85rem; border-left: 1px solid var(--line); overflow: auto; scrollbar-gutter: stable; }
   .lab-controls > label { margin-top: 0; }
   .lab-controls fieldset { margin-block: .35rem; padding: .3rem 0; }
@@ -173,17 +177,19 @@ ol { margin: .1rem 0 0; padding-left: 1.25rem; color: var(--muted); }
   background-size: cover;
 }
 .chapter-vignette { background-size: cover, contain; background-repeat: no-repeat; }
-.chapter-stage .scene-cast {
+.chapter-picture .scene-cast, .lab-picture .scene-cast {
   inset: 8% 4% 0;
   gap: clamp(.35rem, 1.6cqw, 1.75rem);
 }
-.chapter-stage .scene-cast img {
+.chapter-picture .scene-cast img, .lab-picture .scene-cast img {
   flex: 0 1 min(31%, 17rem);
   width: min(31%, 17rem);
   height: calc(min(100%, 49svh, 31rem, 76cqw) * var(--actor-scale, 1));
   opacity: 1;
 }
-.chapter-stage .scene-cast img:only-child { flex-basis: min(70%, 25rem); width: min(70%, 25rem); }
+.chapter-picture .scene-cast img:only-child, .lab-picture .scene-cast img:only-child { flex-basis: min(70%, 25rem); width: min(70%, 25rem); }
+.lab-picture .scene-cast { top: clamp(4.75rem, 13%, 6rem); }
+.lab-picture .scene-cast img { height: calc(min(100%, 58svh, 34rem, 67cqw) * var(--actor-scale, 1)); }
 .chapter-stage .vn-turn { padding: .65rem clamp(.65rem, 3vw, 2rem); background: #110a19; }
 @media (max-width: 45rem) {
   .chapter-picture { min-height: clamp(16rem, 70vw, 24rem); }
@@ -196,7 +202,6 @@ ol { margin: .1rem 0 0; padding-left: 1.25rem; color: var(--muted); }
 @media (min-width: 55rem) {
   .chapter-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.lab-stage.vn-stage { min-height: clamp(19rem, 48vw, 34rem); }
 .lab-panel-nav.vn-quick { padding: .4rem 0; border-bottom: 0; background: transparent; }
 .hero .actions { flex-direction: column; align-items: stretch; max-width: 17rem; }
 .hero .actions button { text-align: left; }

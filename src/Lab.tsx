@@ -113,12 +113,14 @@ export function Lab() {
         {panels.map(item => <button key={item} type="button" aria-haspopup="dialog"
           onClick={() => setPanel(item)}>{item}</button>)}
       </nav>
-      <div className="vn-stage lab-stage layered-stage" style={{ backgroundImage: `linear-gradient(180deg,#100a19d9,transparent 35%,#120b1c 100%), url("${art(stages[person] ?? 'seul')}")` }}>
-        <SceneCast people={onStage} speaker={person} reactions={reactions} />
-        <header className="vn-scene-header lab-header">
-          <h1 tabIndex={-1} ref={title}>Laboratorio de personajes</h1>
-          <time>{finished ? 'Semana terminada' : time(world.slot)}</time>
-        </header>
+      <div className="lab-stage">
+        <div className="lab-picture layered-stage" style={{ backgroundImage: `linear-gradient(180deg,#100a19d9,transparent 35%,#120b1c 100%), url("${art(stages[person] ?? 'seul')}")` }}>
+          <SceneCast people={onStage} speaker={person} reactions={reactions} />
+          <header className="vn-scene-header lab-header">
+            <h1 tabIndex={-1} ref={title}>Laboratorio de personajes</h1>
+            <time>{finished ? 'Semana terminada' : time(world.slot)}</time>
+          </header>
+        </div>
         <section className="vn-dialogue lab-exchange" aria-label="Conversación reciente">
           <strong className="vn-speaker">{latest ? displayName(latest.speaker) : displayName(person)}</strong>
           {reactions[person] && reactions[person] !== 'neutral' &&
