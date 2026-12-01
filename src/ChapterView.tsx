@@ -33,7 +33,8 @@ export function ChapterView({ chapter, saved, onChange, onSave, onMenu }: {
   }
 
   return <section className="vn-frame chapter-frame" aria-label="Temporada 1, capítulo I">
-    <article className="vn-stage layered-stage chapter-stage" style={{ backgroundImage:
+    <article className="chapter-stage">
+      <div className={vignette ? 'chapter-picture chapter-vignette layered-stage' : 'chapter-picture layered-stage'} style={{ backgroundImage:
       `linear-gradient(180deg,#0b0712c9,transparent 38%,#0d0814e8 100%), url("${background}")` }}>
       {!vignette && page.cast.length > 0 && <SceneCast people={page.cast} reactions={{}} />}
       <header className="vn-scene-header">
@@ -43,6 +44,7 @@ export function ChapterView({ chapter, saved, onChange, onSave, onMenu }: {
         </div>
         <time dateTime={`2027-02-23T${page.at}`}>{page.place} · {page.at}</time>
       </header>
+      </div>
       <div className="vn-turn">
         <div className="vn-dialogue chapter-dialogue">
           <p aria-live="polite">{page.beats[chapter.beat]}</p>
