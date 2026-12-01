@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent } from 'react'
 import { art } from './art.ts'
 import { Overlay } from './Overlay.tsx'
 import { SceneCast } from './SceneCast.tsx'
@@ -14,13 +15,18 @@ export function ChapterView({ chapter, saved, onChange, onSave, onMenu }: {
   const [panel, setPanel] = useState<Panel | null>(null)
   const [notice, setNotice] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
+  const choices = useRef<HTMLDivElement>(null)
   const page = chapterPage(chapter)
   const last = chapter.beat + 1 === page.beats.length
   const options = last ? chapterChoices(chapter) : []
+  const choosing = options.length > 1
   const vignette = page.panel && chapter.beat === 0 ? page.panel : undefined
   const background = art(vignette ? `capitulo1/${vignette}` : page.backdrop)
 
-  useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [chapter.scene])
+  useEffect(() => {
+    if (choosing) choices.current?.focus()
+    else heading.current?.focus({ preventScroll: true })
+  }, [chapter.scene, choosing])
 
   function go(next: Chapter) {
     setNotice('')
@@ -32,8 +38,21 @@ export function ChapterView({ chapter, saved, onChange, onSave, onMenu }: {
     return stored
   }
 
+  function handleReadingKey(event: KeyboardEvent<HTMLElement>) {
+    if (event.defaultPrevented || event.repeat || panel || choosing || event.altKey || event.ctrlKey ||
+      event.metaKey || event.shiftKey || (event.key !== 'Enter' && event.key !== ' ')) return
+    if (event.target !== heading.current) return
+    if (!last) {
+      event.preventDefault()
+      go(advanceChapter(chapter))
+    } else if (options.length === 1 && options[0].id === 'continuar') {
+      event.preventDefault()
+      go(selectChapterChoice(chapter, options[0].id))
+    }
+  }
+
   return <section className="vn-frame chapter-frame" aria-label="Temporada 1, capítulo I">
-    <article className="chapter-stage">
+    <article className="chapter-stage" onKeyDown={handleReadingKey}>
       <div className={vignette ? 'chapter-picture chapter-vignette layered-stage' : 'chapter-picture layered-stage'} style={{ backgroundImage:
       `linear-gradient(180deg,#0b0712c9,transparent 38%,#0d0814e8 100%), url("${background}")` }}>
       {!vignette && page.cast.length > 0 && <SceneCast people={page.cast} reactions={{}} />}
@@ -53,7 +72,7 @@ export function ChapterView({ chapter, saved, onChange, onSave, onMenu }: {
             <button className="vn-advance" type="button" onClick={() => go(selectChapterChoice(chapter, options[0].id))}>{options[0].label}</button>}
           {last && chapter.ending && <button className="vn-advance" type="button" onClick={() => { if (save()) onMenu() }}>Guardar y volver al menú</button>}
         </div>
-        {options.length > 1 && <div className="vn-options chapter-choices" aria-label="Decisiones">
+        {choosing && <div className="vn-options chapter-choices" role="group" aria-label="Decisiones" tabIndex={-1} ref={choices}>
           {options.map(option => <button key={option.id} type="button"
             onClick={() => go(selectChapterChoice(chapter, option.id))}>{option.label}</button>)}
         </div>}
